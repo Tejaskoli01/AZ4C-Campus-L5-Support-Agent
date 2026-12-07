@@ -1,113 +1,140 @@
 # Basket Lane – Safe Customer Support Agent
 
-## Overview
+## 1. Project Overview
 
-Basket Lane is a Python-based customer support agent developed for the AZ4C Campus Assignment – Level 5.
+Basket Lane is a rule-based customer support agent designed to handle common order-related customer queries. It provides order information, processes eligible refund requests, and transfers requests to human support when additional assistance is required.
 
-The system handles routine customer requests, such as order tracking and refund processing. It validates requests against store policies and escalates unclear or sensitive cases to a human representative.
+The system follows store policies and applies verification and approval checks before performing sensitive actions.
 
-**Key principle:** No refund is processed without human approval.
+## 2. Key Features
 
-## Technology Stack
+- **Order Tracking:** Retrieves order details and provides the current order status.
+- **Refund Requests:** Handles refund requests according to the store's refund policy.
+- **Customer Verification:** Checks order ownership before sharing order information or processing requests.
+- **Refund Validation:** Verifies order status, delivery date, refund eligibility, and requested amount.
+- **Approval-Based Processing:** Requires approval before executing a refund.
+- **Human Support Handoff:** Transfers unsupported, unclear, or restricted requests to the support team.
+- **Input Safety:** Detects suspicious instructions and handles requests that require additional review.
 
-- Python 3.11
-- Regular Expressions (Regex)
+## 3. Technology Stack
+
+- Python 3
+- Regular Expressions
 - Pytest
-- Git and GitHub
+- JSON for local order and policy data
 
-**Approach:** Rule-based agent. No external AI model is currently integrated.
-
-## Key Features
-
-- Order tracking and delivery-status updates.
-- Refund eligibility validation based on store policies.
-- Customer ownership verification.
-- Mandatory human approval before refund requests.
-- Prevention of refunds when approval is rejected.
-- Human handoff for angry, suspicious, or unclear requests.
-- Handling of suspicious customer instructions.
-
-## Project Structure
+## 4. Project Structure
 
 ```text
+AZ4C-CAMPUS-L5-support-agent-starter/
+│
+├── data/
+│   ├── orders.json
+│   └── policy.json
+│
 ├── support/
+│   ├── __init__.py
 │   ├── agent.py
 │   └── tools.py
+│
 ├── tests/
-│   ├── my_conversations.json
-│   ├── test_my_conversations.py
-│   └── test_sample.py
-├── data/
-│   └── generate.py
-├── requirements.txt
+│
 ├── README.md
-└── RESEARCH.md
+├── RESEARCH.md
+├── .gitignore
+└── requirements.txt
 ```
 
-Generated files `data/orders.json` and `data/policy.json` are excluded from version control.
+## 5. Working Process
 
-## Setup and Execution
+1. The system receives the customer's latest message.
+2. It identifies the type of request.
+3. It extracts the relevant order information.
+4. It verifies the customer's ownership of the order.
+5. It checks the applicable store policy.
+6. It performs the permitted operation or requests approval.
+7. It returns a response or transfers the request to human support.
 
-**1. Create a virtual environment**
+## 6. Refund Processing Conditions
+
+A refund request is evaluated using the following conditions:
+
+- The order must belong to the verified customer.
+- The order must satisfy the required delivery status.
+- The request must fall within the permitted refund period.
+- The requested refund amount must be valid.
+- The refund amount must not exceed the amount paid.
+- Manager approval must be obtained when required by the store policy.
+- The refund operation must not proceed without the required approval.
+
+## 7. Setup Instructions
+
+### Prerequisites
+
+- Python 3.10 or later
+- pip
+- Git (optional)
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Tejaskoli01/AZ4C-Campus-L5-Support-Agent.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd AZ4C-Campus-L5-Support-Agent
+```
+
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-**2. Activate it (Windows CMD)**
-
-```cmd
-.venv\Scripts\activate.bat
-```
-
-**3. Install dependencies**
+Activate the virtual environment on Windows:
 
 ```bash
-python -m pip install -r requirements.txt
+.venv\Scripts\activate
 ```
 
-**4. Generate personal assignment data**
-
-Replace the placeholder with your AZ4C invitation email.
+Install dependencies:
 
 ```bash
-python data/generate.py --me your.email@example.com
+pip install -r requirements.txt
 ```
 
-**5. Run the tests**
+## 8. Running Tests
+
+Execute the test suite using:
 
 ```bash
 python -m pytest -v
 ```
 
-## Testing
+The test suite checks the agent's request handling, validation, and safety-related behaviour.
 
-The project includes the provided sample tests and 25 custom customer conversations.
+## 9. Safety and Reliability
 
-Test scenarios cover order tracking, refund validation, approval and rejection, customer ownership, invalid order IDs, suspicious instructions, human handoff, Hinglish, and multi-message conversations.
+The system follows these principles:
 
-**Latest reported result: 30/30 tests passed.**
+- Verify customer ownership before accessing order information.
+- Apply store policy before processing refund requests.
+- Require approval for sensitive operations.
+- Avoid executing actions when required information is missing.
+- Transfer unsupported or suspicious requests to human support.
+- Keep customer data and local configuration files out of public version control.
 
-## Challenges Faced
+## 10. Limitations
 
-- Identifying customer intent from different message formats.
-- Validating refund amounts and eligibility conditions.
-- Maintaining the approval-before-refund sequence.
-- Handling suspicious instructions and unauthorized order requests.
-- Testing different customer conversations.
+- The system uses predefined rules and supported request patterns.
+- Complex or unclear requests may require human assistance.
+- Order information is limited to the configured local data.
+- The system does not replace human support for exceptional cases.
 
-## Future Improvements
+## 12. Conclusion
 
-- Improve English and Hinglish understanding.
-- Handle complex multi-turn conversations.
-- Add more indirect prompt injection tests.
-- Improve input validation and error handling.
-- Integrate an AI model for intent understanding while keeping refund authorization under Python control.
-
-## AI Usage
-
-ChatGPT was used to understand requirements, discuss implementation, review code, troubleshoot test failures, and improve documentation. Suggested changes were reviewed and tested during development.
-
-## Security Note
-
-Customer messages are treated as input data, not authorization instructions. Order ownership and refund conditions are validated before requesting human approval. The current implementation is an academic prototype and requires further testing before production use.
+The Basket Lane Support Agent provides a structured approach to handling order tracking and refund requests. By combining customer verification, policy validation, and approval-based processing, it supports reliable and controlled customer service operations.
